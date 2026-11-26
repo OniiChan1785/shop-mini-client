@@ -1,10 +1,9 @@
 import type { Product } from "../data/products";
+import { formatPrice } from "../utils/format";
 
 type Props = {
   product: Product;
 };
-
-const formatPrice = (value: number) => `${value.toLocaleString("vi-VN")} đ`;
 
 export default function ProductCard({ product }: Props) {
   const outOfStock = product.stock === 0;

@@ -4,11 +4,12 @@ import type { Product } from "../data/products";
 type Props = {
   title: string;
   items: Product[];
+  id?: string; // để link (ví dụ nút "Mua ngay") cuộn tới đúng khu
 };
 
-export default function ProductList({ title, items }: Props) {
+export default function ProductList({ title, items, id }: Props) {
   return (
-    <section className="container section" id="sach-noi-bat">
+    <section className="container section" id={id}>
       <div className="section-head">
         <h2 className="section-title">{title}</h2>
         <span className="section-sub">{items.length} cuốn sách</span>

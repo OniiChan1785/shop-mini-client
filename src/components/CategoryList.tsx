@@ -1,4 +1,5 @@
 import type { Product } from "../data/products";
+import { getCategories, groupByCategory } from "../utils/product";
 
 type Props = {
   items: Product[];
@@ -13,15 +14,16 @@ const icons: Record<string, string> = {
 };
 
 export default function CategoryList({ items }: Props) {
-  // Lấy danh mục không trùng lặp từ mảng sản phẩm
-  const categories = [...new Set(items.map((p) => p.category))];
+  // Dùng hàm trong utils (Lab 2): danh mục không trùng lặp và số sách mỗi danh mục
+  const categories = getCategories(items);
+  const counts = groupByCategory(items);
 
   return (
     <section className="container section">
       <h2 className="section-title">Danh mục</h2>
       <div className="category-list">
         {categories.map((c) => {
-          const count = items.filter((p) => p.category === c).length;
+          const count = counts[c];
           return (
             <a key={c} href="#sach-noi-bat" className="category-item">
               <span className="category-icon" aria-hidden="true">
