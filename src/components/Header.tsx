@@ -1,4 +1,9 @@
-export default function Header() {
+type Props = {
+  cartCount: number;
+  onCartClick: () => void;
+};
+
+export default function Header({ cartCount, onCartClick }: Props) {
   return (
     <header className="header">
       <div className="container header-inner">
@@ -13,11 +18,11 @@ export default function Header() {
           <a href="/products">Sách</a>
           <a href="/about">Giới thiệu</a>
         </nav>
-        <a href="/cart" className="cart-link">
+        <button className="cart-link" onClick={onCartClick}>
           <span aria-hidden="true">🛒</span>
           <span className="cart-text">Giỏ hàng</span>
-          <span className="cart-count">0</span>
-        </a>
+          <span className="cart-count">{cartCount}</span>
+        </button>
       </div>
     </header>
   );
