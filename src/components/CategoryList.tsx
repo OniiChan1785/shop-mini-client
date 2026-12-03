@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Product } from "../data/products";
 import { getCategories, groupByCategory } from "../utils/product";
 
@@ -25,13 +26,13 @@ export default function CategoryList({ items }: Props) {
         {categories.map((c) => {
           const count = counts[c];
           return (
-            <a key={c} href="#sach-noi-bat" className="category-item">
+            <Link key={c} to={`/category/${c}`} className="category-item">
               <span className="category-icon" aria-hidden="true">
                 {icons[c] ?? "📚"}
               </span>
               <span className="category-name">{c}</span>
               <span className="category-count">{count} cuốn</span>
-            </a>
+            </Link>
           );
         })}
       </div>

@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -5,21 +7,21 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <a href="/" className="logo">
+          <Link to="/" className="logo">
             <span className="logo-icon" aria-hidden="true">📚</span>
             <span>
               Book<span className="logo-accent">Mini</span>
             </span>
-          </a>
+          </Link>
           <p className="footer-desc">
             Nhà sách online nhỏ xinh – sách hay, giá tốt, giao nhanh toàn quốc.
           </p>
         </div>
         <div>
           <h4>Khám phá</h4>
-          <a href="/">Trang chủ</a>
-          <a href="/products">Sách</a>
-          <a href="/about">Giới thiệu</a>
+          <Link to="/">Trang chủ</Link>
+          <Link to="/cart">Giỏ hàng</Link>
+          <Link to="/about">Giới thiệu</Link>
         </div>
         <div>
           <h4>Liên hệ</h4>

@@ -7,7 +7,11 @@ export type Product = {
   image: string;
   category: string;
   stock: number;
+  description?: string; // Lab 4: mô tả hiện ở trang chi tiết
 };
+
+// Lab 4: trang web đọc dữ liệu từ public/data/products.json (qua productService).
+// Mảng dưới đây vẫn giữ để chạy playground/test-cart.ts của Lab 2.
 
 export const products: Product[] = [
   { id: 1, name: "Đắc Nhân Tâm", author: "Dale Carnegie", price: 86000, oldPrice: 108000, image: "/images/books/dac-nhan-tam.jpg", category: "Kỹ năng sống", stock: 25 },
