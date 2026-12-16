@@ -19,3 +19,29 @@ export async function getCategories(): Promise<Category[]> {
   const res = await api.get<Category[]>("/categories");
   return res.data;
 }
+
+// ===================== Lab 8: dành cho admin =====================
+export type ProductInput = {
+  name: string;
+  author: string;
+  price: number;
+  oldPrice: number | null;
+  stock: number;
+  categoryId: number;
+  image: string;
+  description: string;
+};
+
+export async function createProduct(input: ProductInput): Promise<Product> {
+  const res = await api.post<Product>("/products", input);
+  return res.data;
+}
+
+export async function updateProduct(id: number, input: ProductInput): Promise<Product> {
+  const res = await api.put<Product>(`/products/${id}`, input);
+  return res.data;
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+  await api.delete(`/products/${id}`);
+}

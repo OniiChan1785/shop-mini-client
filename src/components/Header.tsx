@@ -1,8 +1,17 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Header() {
   const { count } = useCart();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <header className="header">
       <div className="container header-inner">
@@ -17,12 +26,31 @@ export default function Header() {
             Trang chủ
           </NavLink>
           <NavLink to="/about">Giới thiệu</NavLink>
+          {/* Lab 8: link theo vai trò */}
+          {user && <NavLink to="/my-orders">Đơn của tôi</NavLink>}
+          {user?.role === "admin" && <NavLink to="/admin/products">Quản trị</NavLink>}
         </nav>
-        <Link to="/cart" className="cart-link">
-          <span aria-hidden="true">🛒</span>
-          <span className="cart-text">Giỏ hàng</span>
-          <span className="cart-count">{count}</span>
-        </Link>
+        <div className="header-actions">
+          {user ? (
+            <div className="user-box">
+              <Link to="/account" className="hello" title="Tài khoản của tôi">
+                👤 {user.fullName}
+              </Link>
+              <button className="logout-btn" onClick={handleLogout}>
+                Đăng xuất
+              </button>
+            </div>
+          ) : (
+            <Link to="/login" className="login-link">
+              Đăng nhập
+            </Link>
+          )}
+          <Link to="/cart" className="cart-link">
+            <span aria-hidden="true">🛒</span>
+            <span className="cart-text">Giỏ hàng</span>
+            <span className="cart-count">{count}</span>
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
 import { createOrder } from "../services/orderService";
 import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
@@ -14,8 +15,14 @@ type FormData = {
 
 export default function CheckoutPage() {
   const { items, total, clear } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState<FormData>({ customerName: "", phone: "", address: "" });
+  // Lab 8: điền sẵn họ tên của tài khoản đang đăng nhập
+  const [form, setForm] = useState<FormData>({
+    customerName: user?.fullName ?? "",
+    phone: "",
+    address: "",
+  });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");

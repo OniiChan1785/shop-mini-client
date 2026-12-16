@@ -69,7 +69,7 @@ export default function CartPage() {
         <span>
           Tổng cộng: <strong>{formatPrice(total)}</strong>
         </span>
-        {/* Lab 7: sang trang điền thông tin giao hàng */}
+        {/* Lab 7: sang trang điền thông tin giao hàng (Lab 8: chưa đăng nhập sẽ được đưa tới /login) */}
         <Link to="/checkout" className="btn">
           Đặt hàng
         </Link>
