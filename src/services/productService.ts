@@ -1,18 +1,21 @@
+import { api } from "./api";
 import type { Product } from "../data/products";
+import type { Category, ProductPage, ProductQuery } from "../types/api";
 
-// Buổi 4: đọc file JSON tĩnh trong thư mục public (đóng vai "API giả").
-// Buổi 7 sẽ đổi sang gọi API thật của back-end.
-const DATA_URL = "/data/products.json";
+// Lab 7: đọc sách từ API của back-end (MySQL) thay cho file JSON tĩnh.
+// Lọc, sắp xếp, phân trang đều do server làm; client chỉ gửi điều kiện.
 
-export async function getProducts(): Promise<Product[]> {
-  const res = await fetch(DATA_URL);
-  if (!res.ok) {
-    throw new Error(`Không tải được danh sách sách (mã lỗi ${res.status})`);
-  }
-  return res.json();
+export async function getProducts(query: ProductQuery = {}): Promise<ProductPage> {
+  const res = await api.get<ProductPage>("/products", { params: query });
+  return res.data;
 }
 
-export async function getProductById(id: number): Promise<Product | undefined> {
-  const products = await getProducts();
-  return products.find((p) => p.id === id);
+export async function getProductById(id: number): Promise<Product> {
+  const res = await api.get<Product>(`/products/${id}`);
+  return res.data;
+}
+
+export async function getCategories(): Promise<Category[]> {
+  const res = await api.get<Category[]>("/categories");
+  return res.data;
 }

@@ -3,7 +3,8 @@ export type Product = {
   name: string;
   author: string;
   price: number;
-  oldPrice?: number; // giá gốc (nếu đang giảm giá)
+  oldPrice?: number | null; // giá gốc (nếu đang giảm giá); API trả null khi không giảm
+  categoryId?: number; // Lab 7: API trả về trường này
   image: string;
   category: string;
   stock: number;

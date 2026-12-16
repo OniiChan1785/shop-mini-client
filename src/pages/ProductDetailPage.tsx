@@ -4,6 +4,7 @@ import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
 import { getProductById, getProducts } from "../services/productService";
 import { formatPrice } from "../utils/format";
+import { getErrorMessage } from "../services/api";
 import { useCart } from "../hooks/useCart";
 
 export default function ProductDetailPage() {
@@ -11,7 +12,8 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { add } = useCart();
 
-  const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [error, setError] = useState("");
   const [similar, setSimilar] = useState<Product[]>([]); // bài tập về nhà
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
@@ -20,26 +22,32 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setLoading(true);
     setQuantity(1);
+    // Lab 7: server trả 404 thì axios ném lỗi, ta hiện thông báo của server
     getProductById(Number(id))
-      .then((p) => setProduct(p))
+      .then((p) => {
+        setProduct(p);
+        setError("");
+      })
+      .catch((err) => {
+        setProduct(null);
+        setError(getErrorMessage(err));
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
-  // Bài tập về nhà: tối đa 3 sách cùng danh mục, không gồm sách đang xem
+  // Bài tập về nhà Lab 7: sách cùng danh mục, nhờ server lọc theo categoryId (lấy 4, bỏ cuốn đang xem)
   useEffect(() => {
-    if (!product) return;
-    getProducts().then((list) =>
-      setSimilar(
-        list.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3)
-      )
-    );
+    if (!product?.categoryId) return;
+    getProducts({ categoryId: product.categoryId, limit: 4 })
+      .then((res) => setSimilar(res.items.filter((p) => p.id !== product.id).slice(0, 3)))
+      .catch(() => setSimilar([]));
   }, [product]);
 
   if (loading) return <p className="container status">Đang tải...</p>;
-  if (!product) {
+  if (error || !product) {
     return (
       <div className="container status">
-        <p>Không tìm thấy sách.</p>
+        <p className="error">{error || "Không tìm thấy sách"}</p>
         <Link to="/">← Về trang chủ</Link>
       </div>
     );
@@ -54,7 +62,10 @@ export default function ProductDetailPage() {
     <>
       <div className="container detail">
         <div className="detail-image">
-          <img src={product.image} alt={`Bìa sách ${product.name}`} />
+          <img
+            src={product.image || "https://placehold.co/400x560?text=BookMini"}
+            alt={`Bìa sách ${product.name}`}
+          />
         </div>
         <div className="detail-info">
           {/* Bài tập về nhà: link tới trang danh mục */}

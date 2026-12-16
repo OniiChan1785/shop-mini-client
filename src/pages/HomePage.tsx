@@ -1,65 +1,119 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import Banner from "../components/Banner";
 import CategoryList from "../components/CategoryList";
 import SearchBar from "../components/SearchBar";
 import ProductList from "../components/ProductList";
-import type { Product } from "../data/products";
-import { getProducts } from "../services/productService";
-import { filterProducts, getCategories } from "../utils/product";
-import type { SortOrder } from "../utils/product";
+import Pagination from "../components/Pagination";
+import type { Category, ProductPage, ProductSort } from "../types/api";
+import { getCategories, getProducts } from "../services/productService";
+import { getErrorMessage } from "../services/api";
+
+const SORTS: ProductSort[] = ["newest", "price_asc", "price_desc"];
+const PAGE_SIZE = 8;
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  // Bài tập về nhà: bộ lọc nằm trên URL (/?page=2&categoryId=1), gửi link cho người khác vẫn đúng trang
+  const [searchParams, setSearchParams] = useSearchParams();
+  const keyword = searchParams.get("keyword") ?? "";
+  const categoryId = searchParams.get("categoryId") ?? "";
+  const sortParam = searchParams.get("sort") as ProductSort;
+  const sort: ProductSort = SORTS.includes(sortParam) ? sortParam : "newest";
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+
+  const [keywordInput, setKeywordInput] = useState(keyword); // chữ đang gõ trong ô tìm kiếm
+  const [data, setData] = useState<ProductPage | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [keyword, setKeyword] = useState("");
-  const [category, setCategory] = useState("");
-  const [sort, setSort] = useState<SortOrder | "">("");
-  const [inStockOnly, setInStockOnly] = useState(false); // bài tập về nhà Lab 3
+  // Đổi một điều kiện trên URL; đổi bộ lọc thì quay về trang 1
+  const updateParams = (changes: Record<string, string>, resetPage = true) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        Object.entries(changes).forEach(([key, value]) => {
+          if (value) next.set(key, value);
+          else next.delete(key);
+        });
+        if (resetPage) next.delete("page");
+        return next;
+      },
+      { replace: true }
+    );
+  };
 
-  // Gọi dữ liệu một lần khi trang được hiển thị (mảng phụ thuộc rỗng)
+  // Danh mục: tải một lần
   useEffect(() => {
-    getProducts()
-      .then((data) => setProducts(data))
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
+    getCategories()
+      .then(setCategories)
+      .catch(() => setCategories([]));
   }, []);
 
-  if (loading) return <p className="container status">Đang tải sách...</p>;
-  if (error) return <p className="container status error">{error}</p>;
+  // Debounce: chờ 400 ms sau lần gõ cuối mới đưa từ khóa lên URL (và gọi API)
+  useEffect(() => {
+    if (keywordInput.trim() === keyword) return;
+    const timer = setTimeout(() => updateParams({ keyword: keywordInput.trim() }), 400);
+    // Hàm dọn dẹp: người dùng gõ tiếp thì hủy hẹn giờ cũ
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keywordInput]);
 
-  const filtered = filterProducts(products, {
-    keyword,
-    category: category || undefined,
-    sort: sort || undefined,
-  });
-  const visible = inStockOnly ? filtered.filter((p) => p.stock > 0) : filtered;
+  // Sách: tải lại mỗi khi điều kiện trên URL thay đổi
+  useEffect(() => {
+    let ignore = false; // bỏ kết quả cũ nếu điều kiện đã đổi trước khi API trả về
+    setLoading(true);
+    getProducts({
+      keyword: keyword || undefined,
+      categoryId: categoryId ? Number(categoryId) : undefined,
+      sort,
+      page,
+      limit: PAGE_SIZE,
+    })
+      .then((res) => {
+        if (ignore) return;
+        setData(res);
+        setError("");
+      })
+      .catch((err) => !ignore && setError(getErrorMessage(err)))
+      .finally(() => !ignore && setLoading(false));
+    return () => {
+      ignore = true;
+    };
+  }, [keyword, categoryId, sort, page]);
 
-  // Các khu sách từ Lab 2
-  const cheapProducts = filterProducts(products, { maxPrice: 300000, sort: "asc" });
-  const literature = filterProducts(products, { category: "Văn học" });
-  const lowStock = products.filter((p) => p.stock >= 1 && p.stock <= 5);
+  const categoryName = categories.find((c) => String(c.id) === categoryId)?.name;
 
   return (
     <>
       <Banner />
-      <CategoryList items={products} />
+      <CategoryList categories={categories} />
       <SearchBar
-        keyword={keyword}
-        category={category}
+        keyword={keywordInput}
+        categoryId={categoryId}
         sort={sort}
-        inStockOnly={inStockOnly}
-        categories={getCategories(products)}
-        onKeywordChange={setKeyword}
-        onCategoryChange={setCategory}
-        onSortChange={setSort}
-        onInStockOnlyChange={setInStockOnly}
+        categories={categories}
+        onKeywordChange={setKeywordInput}
+        onCategoryChange={(v) => updateParams({ categoryId: v })}
+        onSortChange={(v) => updateParams({ sort: v === "newest" ? "" : v })}
       />
-      <ProductList id="sach-noi-bat" title="Tất cả sách" items={visible} />
-      <ProductList title="Giá dưới 300.000 đ" items={cheapProducts} />
-      <ProductList title="Sách văn học" items={literature} />
-      <ProductList title="Sách sắp hết hàng" items={lowStock} />
+      {error && <p className="container status error">{error}</p>}
+      {loading && !data && !error && <p className="container status">Đang tải sách...</p>}
+      {data && !error && (
+        <div className={loading ? "loading-fade" : ""}>
+          <ProductList
+            id="sach-noi-bat"
+            title={categoryName ? `Sách ${categoryName.toLowerCase()}` : "Tất cả sách"}
+            items={data.items}
+            total={data.total}
+          />
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            onChange={(p) => updateParams({ page: p > 1 ? String(p) : "" }, false)}
+          />
+        </div>
+      )}
     </>
   );
 }

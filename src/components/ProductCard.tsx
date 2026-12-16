@@ -19,7 +19,11 @@ export default function ProductCard({ product }: Props) {
     <article className={`product-card${outOfStock ? " is-out" : ""}`}>
       <div className="product-image">
         <Link to={`/products/${product.id}`}>
-          <img src={product.image} alt={`Bìa sách ${product.name}`} loading="lazy" />
+          <img
+            src={product.image || "https://placehold.co/400x560?text=BookMini"}
+            alt={`Bìa sách ${product.name}`}
+            loading="lazy"
+          />
         </Link>
         {outOfStock && <span className="badge badge-out">Hết hàng</span>}
         {!outOfStock && discount > 0 && (

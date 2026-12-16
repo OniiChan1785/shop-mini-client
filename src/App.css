@@ -835,3 +835,352 @@ main {
     gap: 24px;
   }
 }
+
+/* ---------- Nâng cấp giao diện nhẹ ---------- */
+/* Footer luôn nằm cuối màn hình kể cả khi trang ngắn (giỏ trống, 404, giới thiệu) */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > main {
+  flex: 1;
+}
+
+/* Mỗi lần đổi trang, nội dung hiện lên nhẹ nhàng */
+main > * {
+  animation: fade-up 0.35s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > * {
+    animation: none;
+  }
+}
+
+/* Menu đang mở có nền mờ + gạch chân màu nhấn */
+.nav a.active {
+  background: rgba(92, 200, 240, 0.12);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Tiêu đề mục có vạch màu bên trái */
+.section-title {
+  position: relative;
+  padding-left: 14px;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+/* Thanh tìm kiếm thành một thẻ trắng */
+.search-bar {
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.search-bar input[type="text"],
+.search-bar select {
+  background: var(--bg);
+  border-color: transparent;
+}
+
+.search-bar input[type="text"]:focus,
+.search-bar select:focus {
+  background: var(--card);
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+/* Danh mục: icon đổi màu khi rê chuột */
+.category-icon {
+  transition: background 0.2s, transform 0.2s;
+}
+
+.category-item:hover .category-icon {
+  background: #dbeafe;
+  transform: scale(1.08);
+}
+
+/* Nút chính có bóng nhẹ */
+.btn:not(:disabled):not(.btn-light) {
+  box-shadow: 0 4px 12px rgba(31, 95, 209, 0.25);
+}
+
+.btn:not(:disabled):not(.btn-light):hover {
+  box-shadow: 0 6px 16px rgba(31, 95, 209, 0.35);
+}
+
+/* Số lượng giỏ hàng "nảy" khi rê chuột vào giỏ */
+.cart-link:hover .cart-count {
+  transform: scale(1.12);
+}
+
+.cart-count {
+  transition: transform 0.2s;
+}
+
+/* Thông báo (giỏ trống, 404, giới thiệu...) nằm trong thẻ trắng */
+.status {
+  max-width: 640px;
+  margin: 24px auto 40px;
+  padding: 48px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.status.error {
+  background: #fef2f2;
+}
+
+/* Trang chi tiết: khung thông tin là thẻ trắng */
+.detail-info {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Tổng tiền giỏ hàng nằm trong thẻ */
+.cart-summary {
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Thanh tìm kiếm cũng là .container: thu vào cho thẳng hàng với các mục khác */
+.container.search-bar {
+  width: calc(100% - 32px);
+  max-width: calc(1100px - 32px);
+}
+
+
+/* ===================== Lab 7: phân trang, đặt hàng ===================== */
+.loading-fade {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid #dbe3f0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+}
+
+.pagination button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pagination span {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Form dùng chung (đặt hàng, đăng nhập, quản trị...) */
+.form {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form h2 {
+  margin: 0 0 4px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form input,
+.form textarea,
+.form select {
+  padding: 10px 12px;
+  border: 1px solid #d6dce8;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 95, 209, 0.15);
+}
+
+.form .btn {
+  align-self: flex-start;
+}
+
+small.error,
+p.error {
+  color: var(--danger);
+  font-weight: 500;
+  margin: 0;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.order-summary {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 24px;
+}
+
+.order-summary h3 {
+  margin-top: 0;
+}
+
+.order-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px dashed #d6dce8;
+  padding-top: 12px;
+  font-weight: 600;
+}
+
+.order-total strong {
+  color: var(--price);
+  font-size: 20px;
+}
+
+/* Trang đặt hàng thành công */
+.order-success {
+  max-width: 760px;
+  padding-top: 32px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-success-head {
+  text-align: center;
+}
+
+.order-success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.order-success-head h2 {
+  margin: 12px 0 4px;
+  color: var(--success);
+}
+
+.order-info {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+
+.order-info p {
+  margin: 0;
+}
+
+.order-info span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.order-success > .btn {
+  align-self: center;
+}
+
+@media (max-width: 760px) {
+  .checkout,
+  .order-info {
+    grid-template-columns: 1fr;
+  }
+}
