@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import Banner from "../components/Banner";
-import CategoryList from "../components/CategoryList";
-import SearchBar from "../components/SearchBar";
-import ProductList from "../components/ProductList";
-import Pagination from "../components/Pagination";
-import type { Category, ProductPage, ProductSort } from "../types/api";
-import { getCategories, getProducts } from "../services/productService";
-import { getErrorMessage } from "../services/api";
+import Banner from "../../components/product/Banner";
+import CategoryList from "../../components/product/CategoryList";
+import SearchBar from "../../components/product/SearchBar";
+import ProductList from "../../components/product/ProductList";
+import Pagination from "../../components/common/Pagination";
+import ProductSkeleton from "../../components/common/ProductSkeleton";
+import type { Category, ProductPage, ProductSort } from "../../types/api";
+import { getCategories, getProducts } from "../../services/productService";
+import { getErrorMessage } from "../../services/api";
 
 const SORTS: ProductSort[] = ["newest", "price_asc", "price_desc"];
 const PAGE_SIZE = 8;
@@ -98,7 +99,7 @@ export default function HomePage() {
         onSortChange={(v) => updateParams({ sort: v === "newest" ? "" : v })}
       />
       {error && <p className="container status error">{error}</p>}
-      {loading && !data && !error && <p className="container status">Đang tải sách...</p>}
+      {loading && !data && !error && <ProductSkeleton />}
       {data && !error && (
         <div className={loading ? "loading-fade" : ""}>
           <ProductList

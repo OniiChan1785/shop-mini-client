@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router";
-import AdminNav from "../../components/AdminNav";
-import Pagination from "../../components/Pagination";
+import AdminNav from "../../components/layout/AdminNav";
+import Pagination from "../../components/common/Pagination";
 import type { Product } from "../../data/products";
 import type { Category, ProductPage } from "../../types/api";
 import {

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { getMyOrders } from "../services/orderService";
-import type { OrderSummary } from "../services/orderService";
-import { getErrorMessage } from "../services/api";
-import { formatPrice } from "../utils/format";
-import { STATUS_LABELS } from "../utils/order";
+import { getMyOrders } from "../../services/orderService";
+import type { OrderSummary } from "../../services/orderService";
+import EmptyState from "../../components/common/EmptyState";
+import { getErrorMessage } from "../../services/api";
+import { formatPrice } from "../../utils/format";
+import { STATUS_LABELS } from "../../utils/order";
 
 export default function MyOrdersPage() {
   const [orders, setOrders] = useState<OrderSummary[] | null>(null);
@@ -23,10 +24,11 @@ export default function MyOrdersPage() {
     <div className="container page-block">
       <h2 className="section-title">Đơn hàng của tôi</h2>
       {orders.length === 0 ? (
-        <div className="status">
-          <p>Bạn chưa có đơn hàng nào.</p>
-          <Link to="/">← Chọn sách ngay</Link>
-        </div>
+        <EmptyState icon="📦" title="Bạn chưa có đơn hàng nào" text="Đơn hàng bạn đặt sẽ hiện ở đây.">
+          <Link to="/" className="btn">
+            Chọn sách ngay
+          </Link>
+        </EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="cart-table">

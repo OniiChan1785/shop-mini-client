@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { Category } from "../types/api";
+import type { Category } from "../../types/api";
 
 type Props = {
   categories: Category[];

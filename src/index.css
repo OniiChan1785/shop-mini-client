@@ -1,0 +1,10 @@
+/* Giao diện BookMini: chia thành nhiều file nhỏ trong styles/, giữ đúng thứ tự */
+@import "./styles/base.css";
+@import "./styles/header.css";
+@import "./styles/home.css";
+@import "./styles/footer.css";
+@import "./styles/shop.css";
+@import "./styles/polish.css";
+@import "./styles/checkout.css";
+@import "./styles/account.css";
+@import "./styles/ux.css";

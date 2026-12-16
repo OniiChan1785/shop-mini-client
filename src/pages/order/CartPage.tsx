@@ -1,15 +1,19 @@
 import { Link } from "react-router";
-import { useCart } from "../hooks/useCart";
-import { formatPrice } from "../utils/format";
+import { useCart } from "../../hooks/useCart";
+import { formatPrice } from "../../utils/format";
+import EmptyState from "../../components/common/EmptyState";
 
 export default function CartPage() {
   const { items, total, changeQuantity, remove, clear } = useCart();
 
   if (items.length === 0) {
     return (
-      <div className="container status">
-        <p>Giỏ hàng đang trống.</p>
-        <Link to="/">← Tiếp tục mua sắm</Link>
+      <div className="container">
+        <EmptyState icon="🛒" title="Giỏ hàng đang trống" text="Chọn vài cuốn sách hay rồi quay lại đây nhé.">
+          <Link to="/" className="btn">
+            Khám phá sách
+          </Link>
+        </EmptyState>
       </div>
     );
   }

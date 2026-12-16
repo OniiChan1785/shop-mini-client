@@ -1,0 +1,147 @@
+/* Hiệu ứng, thẻ trắng */
+
+/* ---------- Nâng cấp giao diện nhẹ ---------- */
+/* Footer luôn nằm cuối màn hình kể cả khi trang ngắn (giỏ trống, 404, giới thiệu) */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root > main {
+  flex: 1;
+}
+
+/* Mỗi lần đổi trang, nội dung hiện lên nhẹ nhàng */
+main > * {
+  animation: fade-up 0.35s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > * {
+    animation: none;
+  }
+}
+
+/* Menu đang mở có nền mờ + gạch chân màu nhấn */
+.nav a.active {
+  background: rgba(92, 200, 240, 0.12);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Tiêu đề mục có vạch màu bên trái */
+.section-title {
+  position: relative;
+  padding-left: 14px;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+/* Thanh tìm kiếm thành một thẻ trắng */
+.search-bar {
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.search-bar input[type="text"],
+.search-bar select {
+  background: var(--bg);
+  border-color: transparent;
+}
+
+.search-bar input[type="text"]:focus,
+.search-bar select:focus {
+  background: var(--card);
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+/* Danh mục: icon đổi màu khi rê chuột */
+.category-icon {
+  transition: background 0.2s, transform 0.2s;
+}
+
+.category-item:hover .category-icon {
+  background: #dbeafe;
+  transform: scale(1.08);
+}
+
+/* Nút chính có bóng nhẹ */
+.btn:not(:disabled):not(.btn-light) {
+  box-shadow: 0 4px 12px rgba(31, 95, 209, 0.25);
+}
+
+.btn:not(:disabled):not(.btn-light):hover {
+  box-shadow: 0 6px 16px rgba(31, 95, 209, 0.35);
+}
+
+/* Số lượng giỏ hàng "nảy" khi rê chuột vào giỏ */
+.cart-link:hover .cart-count {
+  transform: scale(1.12);
+}
+
+.cart-count {
+  transition: transform 0.2s;
+}
+
+/* Thông báo (giỏ trống, 404, giới thiệu...) nằm trong thẻ trắng */
+.status {
+  max-width: 640px;
+  margin: 24px auto 40px;
+  padding: 48px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.status.error {
+  background: #fef2f2;
+}
+
+/* Trang chi tiết: khung thông tin là thẻ trắng */
+.detail-info {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Tổng tiền giỏ hàng nằm trong thẻ */
+.cart-summary {
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Thanh tìm kiếm cũng là .container: thu vào cho thẳng hàng với các mục khác */
+.container.search-bar {
+  width: calc(100% - 32px);
+  max-width: calc(1100px - 32px);
+}

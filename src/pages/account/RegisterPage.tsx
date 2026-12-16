@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { useAuth } from "../hooks/useAuth";
-import { getErrorMessage } from "../services/api";
+import { useAuth } from "../../hooks/useAuth";
+import { getErrorMessage } from "../../services/api";
+import PasswordInput from "../../components/common/PasswordInput";
 
 type FormData = {
   fullName: string;
@@ -70,23 +71,11 @@ export default function RegisterPage() {
         </label>
         <label>
           Mật khẩu
-          <input
-            type="password"
-            value={form.password}
-            onChange={(e) => handleChange("password", e.target.value)}
-            autoComplete="new-password"
-            required
-          />
+          <PasswordInput value={form.password} onChange={(v) => handleChange("password", v)} autoComplete="new-password" />
         </label>
         <label>
           Nhập lại mật khẩu
-          <input
-            type="password"
-            value={form.confirm}
-            onChange={(e) => handleChange("confirm", e.target.value)}
-            autoComplete="new-password"
-            required
-          />
+          <PasswordInput value={form.confirm} onChange={(v) => handleChange("confirm", v)} autoComplete="new-password" />
         </label>
         {error && <p className="error">{error}</p>}
         <button className="btn btn-block" type="submit" disabled={submitting}>

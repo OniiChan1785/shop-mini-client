@@ -1,21 +1,20 @@
 import { Route, Routes } from "react-router";
-import Layout from "./components/Layout";
-import ProtectedRoute from "./components/ProtectedRoute";
-import HomePage from "./pages/HomePage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import CategoryPage from "./pages/CategoryPage";
-import CartPage from "./pages/CartPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import OrderSuccessPage from "./pages/OrderSuccessPage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import MyOrdersPage from "./pages/MyOrdersPage";
-import AccountPage from "./pages/AccountPage";
+import Layout from "./components/layout/Layout";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import HomePage from "./pages/shop/HomePage";
+import ProductDetailPage from "./pages/shop/ProductDetailPage";
+import CategoryPage from "./pages/shop/CategoryPage";
+import CartPage from "./pages/order/CartPage";
+import CheckoutPage from "./pages/order/CheckoutPage";
+import OrderSuccessPage from "./pages/order/OrderSuccessPage";
+import LoginPage from "./pages/account/LoginPage";
+import RegisterPage from "./pages/account/RegisterPage";
+import MyOrdersPage from "./pages/order/MyOrdersPage";
+import AccountPage from "./pages/account/AccountPage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
-import AboutPage from "./pages/AboutPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import "./App.css";
+import AboutPage from "./pages/shop/AboutPage";
+import NotFoundPage from "./pages/shop/NotFoundPage";
 
 function App() {
   return (

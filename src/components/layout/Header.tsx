@@ -1,14 +1,17 @@
 import { Link, NavLink, useNavigate } from "react-router";
-import { useCart } from "../hooks/useCart";
-import { useAuth } from "../hooks/useAuth";
+import { useCart } from "../../hooks/useCart";
+import { useAuth } from "../../hooks/useAuth";
+import { useToast } from "../../hooks/useToast";
 
 export default function Header() {
   const { count } = useCart();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { show } = useToast();
 
   const handleLogout = () => {
     logout();
+    show("Đã đăng xuất. Hẹn gặp lại!", "info");
     navigate("/");
   };
 

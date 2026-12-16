@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import ProductList from "../components/ProductList";
-import type { Product } from "../data/products";
-import { getProductById, getProducts } from "../services/productService";
-import { formatPrice } from "../utils/format";
-import { getErrorMessage } from "../services/api";
-import { useCart } from "../hooks/useCart";
+import ProductList from "../../components/product/ProductList";
+import type { Product } from "../../data/products";
+import { getProductById, getProducts } from "../../services/productService";
+import { formatPrice } from "../../utils/format";
+import { getErrorMessage } from "../../services/api";
+import { useCart } from "../../hooks/useCart";
+import { useToast } from "../../hooks/useToast";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { add } = useCart();
+  const { show } = useToast();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [error, setError] = useState("");
@@ -55,6 +57,7 @@ export default function ProductDetailPage() {
 
   const handleBuy = () => {
     add(product, quantity);
+    show(`Đã thêm ${quantity} cuốn "${product.name}" vào giỏ`);
     navigate("/cart");
   };
 

@@ -1,4 +1,4 @@
-import type { Category, ProductSort } from "../types/api";
+import type { Category, ProductSort } from "../../types/api";
 
 type Props = {
   keyword: string;

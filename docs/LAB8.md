@@ -12,15 +12,15 @@ Chạy server trước (xem `shop-mini-server/docs/LAB8.md`), rồi `npm run dev
 | `src/services/productService.ts` | admin: `createProduct`, `updateProduct`, `deleteProduct` |
 | `src/context/AuthContext.tsx`, `src/hooks/useAuth.ts` | Giữ người dùng đăng nhập; mở trang còn token thì gọi `/auth/me` (F5 vẫn đăng nhập) |
 | `src/main.tsx` | `BrowserRouter > AuthProvider > CartProvider > App` |
-| `src/components/ProtectedRoute.tsx` | Chưa đăng nhập → `/login` (nhớ trang đang muốn vào); sai vai trò → "Bạn không có quyền truy cập trang này." |
-| `src/pages/LoginPage.tsx`, `RegisterPage.tsx` | Đăng nhập / đăng ký, xong quay về đúng trang (ví dụ `/checkout`) |
-| `src/pages/MyOrdersPage.tsx` | Đơn của tôi, trạng thái có màu |
-| `src/pages/AccountPage.tsx` | Thông tin tài khoản + đổi mật khẩu (bài về nhà) |
+| `src/components/common/ProtectedRoute.tsx` | Chưa đăng nhập → `/login` (nhớ trang đang muốn vào); sai vai trò → "Bạn không có quyền truy cập trang này." |
+| `src/pages/account/LoginPage.tsx`, `RegisterPage.tsx` | Đăng nhập / đăng ký, xong quay về đúng trang (ví dụ `/checkout`) |
+| `src/pages/order/MyOrdersPage.tsx` | Đơn của tôi, trạng thái có màu |
+| `src/pages/account/AccountPage.tsx` | Thông tin tài khoản + đổi mật khẩu (bài về nhà) |
 | `src/pages/admin/AdminProductsPage.tsx` | Form dùng chung thêm / sửa sách (tên, tác giả, danh mục, giá, giá gốc, tồn kho, ảnh, mô tả) + bảng có Sửa / Xóa, phân trang |
 | `src/pages/admin/AdminOrdersPage.tsx` | Quản trị đơn hàng: lọc theo trạng thái, chuyển trạng thái, hủy đơn (bài về nhà) |
-| `src/components/Header.tsx` | Đăng nhập rồi: "Đơn của tôi", tên người dùng (vào trang tài khoản), "Đăng xuất"; admin thêm "Quản trị" |
+| `src/components/layout/Header.tsx` | Đăng nhập rồi: "Đơn của tôi", tên người dùng (vào trang tài khoản), "Đăng xuất"; admin thêm "Quản trị" |
 | `src/App.tsx` | Route `/login`, `/register`; cần đăng nhập: `/checkout`, `/orders/:id`, `/my-orders`, `/account`; chỉ admin: `/admin/products`, `/admin/orders` |
-| `src/pages/CheckoutPage.tsx` | Điền sẵn họ tên của tài khoản |
+| `src/pages/order/CheckoutPage.tsx` | Điền sẵn họ tên của tài khoản |
 
 ## Kiểm thử trên giao diện (đã chạy)
 | Kiểm tra | Kết quả |

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import type { Order } from "../types/api";
-import { getOrderById } from "../services/orderService";
-import { getErrorMessage } from "../services/api";
-import { formatPrice } from "../utils/format";
-import { STATUS_LABELS } from "../utils/order";
+import type { Order } from "../../types/api";
+import { getOrderById } from "../../services/orderService";
+import { getErrorMessage } from "../../services/api";
+import { formatPrice } from "../../utils/format";
+import { STATUS_LABELS } from "../../utils/order";
 
 export default function OrderSuccessPage() {
   const { id } = useParams();

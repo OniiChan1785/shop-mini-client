@@ -1,7 +1,8 @@
 import { Link } from "react-router";
-import type { Product } from "../data/products";
-import { formatPrice } from "../utils/format";
-import { useCart } from "../hooks/useCart";
+import type { Product } from "../../data/products";
+import { formatPrice } from "../../utils/format";
+import { useCart } from "../../hooks/useCart";
+import { useToast } from "../../hooks/useToast";
 
 type Props = {
   product: Product;
@@ -9,11 +10,17 @@ type Props = {
 
 export default function ProductCard({ product }: Props) {
   const { add } = useCart();
+  const { show } = useToast();
   const outOfStock = product.stock === 0;
   const lowStock = product.stock > 0 && product.stock <= 5;
   const discount = product.oldPrice
     ? Math.round((1 - product.price / product.oldPrice) * 100)
     : 0;
+
+  const handleAdd = () => {
+    add(product);
+    show(`Đã thêm "${product.name}" vào giỏ`);
+  };
 
   return (
     <article className={`product-card${outOfStock ? " is-out" : ""}`}>
@@ -51,7 +58,7 @@ export default function ProductCard({ product }: Props) {
               ? `Chỉ còn ${product.stock} cuốn`
               : "Còn hàng"}
         </p>
-        <button className="btn" disabled={outOfStock} onClick={() => add(product)}>
+        <button className="btn" disabled={outOfStock} onClick={handleAdd}>
           {outOfStock ? "Hết hàng" : "Thêm vào giỏ"}
         </button>
       </div>

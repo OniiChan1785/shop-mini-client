@@ -1,0 +1,107 @@
+/* Chân trang, màn hình nhỏ */
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--dark);
+  color: #c9d6e3;
+  font-size: 14px;
+  margin-top: 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 32px;
+}
+
+.footer .logo {
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.footer-desc {
+  max-width: 320px;
+  line-height: 1.7;
+}
+
+.footer h4 {
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.footer-grid a:not(.logo),
+.footer-grid p {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.footer-grid a:not(.logo):hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  padding-top: 16px;
+  padding-bottom: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ---------- Máy tính bảng ---------- */
+@media (max-width: 860px) {
+  .banner {
+    padding: 32px;
+  }
+
+  .banner-image {
+    width: 220px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 600px) {
+  .nav {
+    display: none;
+  }
+
+  .cart-text {
+    display: none;
+  }
+
+  .banner {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .banner h1 {
+    font-size: 24px;
+  }
+
+  .banner-image {
+    width: 180px;
+  }
+
+  .category-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .category-item {
+    padding: 12px;
+  }
+
+  /* Lưới sách tự xuống 1 cột (minmax 240px), đúng như đề */
+}

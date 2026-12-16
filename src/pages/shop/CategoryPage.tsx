@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import ProductList from "../components/ProductList";
-import type { Product } from "../data/products";
-import { getCategories, getProducts } from "../services/productService";
-import { getErrorMessage } from "../services/api";
+import ProductList from "../../components/product/ProductList";
+import ProductSkeleton from "../../components/common/ProductSkeleton";
+import type { Product } from "../../data/products";
+import { getCategories, getProducts } from "../../services/productService";
+import { getErrorMessage } from "../../services/api";
 
 // /category/:name – Lab 7: tìm id danh mục theo tên rồi nhờ server lọc
 export default function CategoryPage() {
@@ -28,7 +29,7 @@ export default function CategoryPage() {
       .finally(() => setLoading(false));
   }, [name]);
 
-  if (loading) return <p className="container status">Đang tải sách...</p>;
+  if (loading) return <ProductSkeleton count={4} />;
   if (error) return <p className="container status error">{error}</p>;
 
   if (!items || items.length === 0) {

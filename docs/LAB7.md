@@ -37,3 +37,5 @@ Web BookMini (`shop-mini-client`) giờ lấy sách từ MySQL qua API của `sh
 - Link commit Lab 7 của **hai** repo: `shop-mini-client` và `shop-mini-server`.
 - Ảnh trang "Đặt hàng thành công".
 - Ảnh bảng `orders` trong phpMyAdmin có đơn vừa đặt.
+
+> Sau Lab 8, cấu trúc thư mục đã được chia nhỏ hơn – xem `NANG-CAP.md`.

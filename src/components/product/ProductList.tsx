@@ -1,5 +1,6 @@
 import ProductCard from "./ProductCard";
-import type { Product } from "../data/products";
+import type { Product } from "../../data/products";
+import EmptyState from "../common/EmptyState";
 
 type Props = {
   title: string;
@@ -16,7 +17,11 @@ export default function ProductList({ title, items, id, total }: Props) {
         <span className="section-sub">{total ?? items.length} cuốn sách</span>
       </div>
       {items.length === 0 ? (
-        <p className="empty">Không tìm thấy sách phù hợp.</p>
+        <EmptyState
+          icon="📚"
+          title="Không tìm thấy sách phù hợp"
+          text="Thử từ khóa khác hoặc bỏ bớt bộ lọc nhé."
+        />
       ) : (
         <div className="product-grid">
           {items.map((p) => (

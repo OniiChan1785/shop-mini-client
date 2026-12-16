@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
-import AdminNav from "../../components/AdminNav";
+import AdminNav from "../../components/layout/AdminNav";
 import { getAllOrders, updateOrderStatus } from "../../services/orderService";
 import type { AdminOrder } from "../../services/orderService";
 import { getErrorMessage } from "../../services/api";

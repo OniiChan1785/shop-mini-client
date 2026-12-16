@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { useAuth } from "../hooks/useAuth";
-import { changePassword } from "../services/authService";
-import { getErrorMessage } from "../services/api";
+import { useAuth } from "../../hooks/useAuth";
+import { changePassword } from "../../services/authService";
+import { getErrorMessage } from "../../services/api";
+import PasswordInput from "../../components/common/PasswordInput";
 
 // Bài tập về nhà Lab 8: xem thông tin tài khoản và đổi mật khẩu
 export default function AccountPage() {
@@ -53,33 +54,15 @@ export default function AccountPage() {
         <h3>Đổi mật khẩu</h3>
         <label>
           Mật khẩu hiện tại
-          <input
-            type="password"
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
+          <PasswordInput value={currentPassword} onChange={(v) => setCurrentPassword(v)} autoComplete="current-password" />
         </label>
         <label>
           Mật khẩu mới
-          <input
-            type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            autoComplete="new-password"
-            required
-          />
+          <PasswordInput value={newPassword} onChange={(v) => setNewPassword(v)} autoComplete="new-password" />
         </label>
         <label>
           Nhập lại mật khẩu mới
-          <input
-            type="password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-            autoComplete="new-password"
-            required
-          />
+          <PasswordInput value={confirm} onChange={(v) => setConfirm(v)} autoComplete="new-password" />
         </label>
         {error && <p className="error">{error}</p>}
         {message && <p className="success">{message}</p>}

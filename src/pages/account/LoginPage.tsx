@@ -1,8 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
-import { useAuth } from "../hooks/useAuth";
-import { getErrorMessage } from "../services/api";
+import { useAuth } from "../../hooks/useAuth";
+import { getErrorMessage } from "../../services/api";
+import PasswordInput from "../../components/common/PasswordInput";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -50,13 +51,7 @@ export default function LoginPage() {
         </label>
         <label>
           Mật khẩu
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
+          <PasswordInput value={password} onChange={(v) => setPassword(v)} autoComplete="current-password" />
         </label>
         {error && <p className="error">{error}</p>}
         <button className="btn btn-block" type="submit" disabled={submitting}>
