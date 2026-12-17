@@ -54,11 +54,17 @@
 /* ---------- Máy tính bảng ---------- */
 @media (max-width: 860px) {
   .banner {
-    padding: 32px;
+    padding: 36px;
   }
 
-  .banner-image {
-    width: 220px;
+  .banner h1 {
+    font-size: 32px;
+  }
+
+  .banner-books {
+    transform: scale(0.8);
+    transform-origin: right center;
+    width: 270px;
   }
 
   .footer-grid {
@@ -87,11 +93,19 @@
   }
 
   .banner h1 {
-    font-size: 24px;
+    font-size: 26px;
   }
 
-  .banner-image {
-    width: 180px;
+  .banner-actions,
+  .banner-perks {
+    justify-content: center;
+  }
+
+  .banner-books {
+    width: 260px;
+    height: 220px;
+    transform: scale(0.8);
+    transform-origin: center bottom;
   }
 
   .category-list {

@@ -16,7 +16,7 @@ export default function SearchBar(props: Props) {
     <div className="container search-bar">
       <input
         type="text"
-        placeholder="Tìm sách theo tên..."
+        placeholder="Tìm theo tên sách hoặc tác giả..."
         value={props.keyword}
         onChange={(e) => props.onKeywordChange(e.target.value)}
       />

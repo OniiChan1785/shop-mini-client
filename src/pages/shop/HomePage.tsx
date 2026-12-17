@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import Banner from "../../components/product/Banner";
 import CategoryList from "../../components/product/CategoryList";
+import FeaturedAuthors from "../../components/product/FeaturedAuthors";
 import SearchBar from "../../components/product/SearchBar";
 import ProductList from "../../components/product/ProductList";
 import Pagination from "../../components/common/Pagination";
@@ -23,6 +24,12 @@ export default function HomePage() {
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
 
   const [keywordInput, setKeywordInput] = useState(keyword); // chữ đang gõ trong ô tìm kiếm
+  const [prevKeyword, setPrevKeyword] = useState(keyword);
+  // Từ khóa trên URL đổi từ nơi khác (ví dụ bấm vào một tác giả): cập nhật lại ô tìm kiếm
+  if (keyword !== prevKeyword) {
+    setPrevKeyword(keyword);
+    if (keywordInput.trim() !== keyword) setKeywordInput(keyword);
+  }
   const [data, setData] = useState<ProductPage | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,11 +91,17 @@ export default function HomePage() {
   }, [keyword, categoryId, sort, page]);
 
   const categoryName = categories.find((c) => String(c.id) === categoryId)?.name;
+  const listTitle = keyword
+    ? `Kết quả cho "${keyword}"`
+    : categoryName
+      ? `Sách ${categoryName.toLowerCase()}`
+      : "Tất cả sách";
 
   return (
     <>
       <Banner />
       <CategoryList categories={categories} />
+      <FeaturedAuthors />
       <SearchBar
         keyword={keywordInput}
         categoryId={categoryId}
@@ -104,7 +117,7 @@ export default function HomePage() {
         <div className={loading ? "loading-fade" : ""}>
           <ProductList
             id="sach-noi-bat"
-            title={categoryName ? `Sách ${categoryName.toLowerCase()}` : "Tất cả sách"}
+            title={listTitle}
             items={data.items}
             total={data.total}
           />

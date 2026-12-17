@@ -1,0 +1,252 @@
+/* Giao diện nhà sách: thẻ sách kiểu kệ sách, tác giả nổi bật */
+
+/* ---------- Thẻ sách ---------- */
+.product-card {
+  --tint: #eef3fb;
+  --tint-2: #dfe7f3;
+  --chip: var(--primary);
+  border: 1px solid rgba(15, 27, 45, 0.06);
+}
+
+/* Mỗi danh mục một tông màu: 1 Kỹ năng sống, 2 Văn học, 3 Công nghệ, 4 Thiếu nhi */
+.product-card.cat-1 {
+  --tint: #ecfdf3;
+  --tint-2: #d3f4e0;
+  --chip: #15803d;
+}
+
+.product-card.cat-2 {
+  --tint: #fff7ed;
+  --tint-2: #fde6cc;
+  --chip: #c2410c;
+}
+
+.product-card.cat-3 {
+  --tint: #eef2ff;
+  --tint-2: #dbe2fb;
+  --chip: #4338ca;
+}
+
+.product-card.cat-4 {
+  --tint: #fdf2f8;
+  --tint-2: #fadbe9;
+  --chip: #be185d;
+}
+
+.product-image {
+  height: 260px;
+  padding: 22px 16px 26px;
+  background: linear-gradient(180deg, var(--tint), var(--tint-2));
+}
+
+/* Tấm "kệ" mỏng dưới chân bìa sách */
+.product-image::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(15, 27, 45, 0.18);
+  filter: blur(4px);
+}
+
+.product-image > a {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+}
+
+.book-cover {
+  position: relative;
+  height: 100%;
+  display: block;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  box-shadow: 0 10px 18px rgba(15, 27, 45, 0.28);
+  transition: transform 0.3s;
+}
+
+/* Gáy sách: vệt tối + vệt sáng bên trái bìa */
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0,
+    rgba(255, 255, 255, 0.25) 5px,
+    rgba(0, 0, 0, 0.05) 9px,
+    transparent 16px
+  );
+  pointer-events: none;
+}
+
+.product-card .book-cover img {
+  height: 100%;
+  width: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.product-card:hover .book-cover {
+  transform: translateY(-4px) rotate(-1.5deg);
+}
+
+.product-card:hover img {
+  transform: none;
+}
+
+/* Nút "Xem chi tiết" hiện khi rê chuột */
+.quick-view {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.85);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.product-card:hover .quick-view,
+.product-image > a:focus-visible .quick-view {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Nhãn góc trên trái */
+.badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.badges .badge {
+  position: static;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.badge-low {
+  background: #7c3aed;
+}
+
+/* Chip danh mục có màu theo danh mục */
+.product-card .product-category {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--chip);
+  font-size: 11px;
+}
+
+.product-name {
+  font-weight: 700;
+}
+
+.btn-cart {
+  margin-top: auto;
+}
+
+/* ---------- Tác giả nổi bật ---------- */
+/* 4 tác giả: 4 cột trên máy tính, 2 cột trên màn vừa, 1 cột trên điện thoại */
+.author-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1080px) {
+  .author-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.author-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.author-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.author-avatar {
+  grid-row: span 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.author-name {
+  font-weight: 700;
+  align-self: end;
+}
+
+.author-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.author-covers {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  height: 92px;
+  margin: 14px 0 10px;
+}
+
+.author-covers img {
+  height: 100%;
+  width: auto;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 0 4px 10px rgba(15, 27, 45, 0.2);
+}
+
+.author-count {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .product-image {
+    height: 230px;
+  }
+
+  .author-list {
+    grid-template-columns: 1fr;
+  }
+}

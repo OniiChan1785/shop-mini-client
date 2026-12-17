@@ -23,19 +23,23 @@ export default function ProductCard({ product }: Props) {
   };
 
   return (
-    <article className={`product-card${outOfStock ? " is-out" : ""}`}>
+    <article className={`product-card cat-${product.categoryId ?? 0}${outOfStock ? " is-out" : ""}`}>
       <div className="product-image">
         <Link to={`/products/${product.id}`}>
-          <img
-            src={product.image || "https://placehold.co/400x560?text=BookMini"}
-            alt={`Bìa sách ${product.name}`}
-            loading="lazy"
-          />
+          <span className="book-cover">
+            <img
+              src={product.image || "https://placehold.co/400x560?text=BookMini"}
+              alt={`Bìa sách ${product.name}`}
+              loading="lazy"
+            />
+          </span>
+          <span className="quick-view">Xem chi tiết</span>
         </Link>
-        {outOfStock && <span className="badge badge-out">Hết hàng</span>}
-        {!outOfStock && discount > 0 && (
-          <span className="badge badge-sale">-{discount}%</span>
-        )}
+        <div className="badges">
+          {outOfStock && <span className="badge badge-out">Hết hàng</span>}
+          {!outOfStock && discount > 0 && <span className="badge badge-sale">-{discount}%</span>}
+          {lowStock && <span className="badge badge-low">Sắp hết</span>}
+        </div>
       </div>
       <div className="product-body">
         <span className="product-category">{product.category}</span>
@@ -58,8 +62,8 @@ export default function ProductCard({ product }: Props) {
               ? `Chỉ còn ${product.stock} cuốn`
               : "Còn hàng"}
         </p>
-        <button className="btn" disabled={outOfStock} onClick={handleAdd}>
-          {outOfStock ? "Hết hàng" : "Thêm vào giỏ"}
+        <button className="btn btn-cart" disabled={outOfStock} onClick={handleAdd}>
+          {outOfStock ? "Hết hàng" : "🛒 Thêm vào giỏ"}
         </button>
       </div>
     </article>
