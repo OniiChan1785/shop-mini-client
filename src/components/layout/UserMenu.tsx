@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
 import { useToast } from "../../hooks/useToast";
+import { can, isStaff, ROLE_LABELS } from "../../utils/permissions";
 
 // Nút tài khoản: chưa đăng nhập thì mở menu Đăng nhập/Đăng ký,
 // đã đăng nhập thì hiện chữ cái đầu tên và menu tài khoản
@@ -57,7 +58,7 @@ export default function UserMenu() {
                 <div>
                   <p className="user-name">{user.fullName}</p>
                   <span className="user-role">
-                    {user.role === "admin" ? "Quản trị viên" : "Thành viên BookMini"}
+                    {isStaff(user.role) ? ROLE_LABELS[user.role] : "Thành viên BookMini"}
                   </span>
                 </div>
               </div>
@@ -70,7 +71,7 @@ export default function UserMenu() {
               <Link to="/wishlist" onClick={close}>
                 ❤️ Sách yêu thích
               </Link>
-              {user.role === "admin" && (
+              {isStaff(user.role) && (
                 <>
                   <Link to="/admin/products" onClick={close}>
                     🛠️ Quản lý sách
@@ -78,6 +79,16 @@ export default function UserMenu() {
                   <Link to="/admin/orders" onClick={close}>
                     🧾 Quản lý đơn hàng
                   </Link>
+                  {can(user.role, "user.manage") && (
+                    <Link to="/admin/users" onClick={close}>
+                      👥 Quản lý tài khoản
+                    </Link>
+                  )}
+                  {can(user.role, "backup.manage") && (
+                    <Link to="/admin/backups" onClick={close}>
+                      💾 Sao lưu dữ liệu
+                    </Link>
+                  )}
                 </>
               )}
               <button type="button" className="user-logout" onClick={handleLogout}>

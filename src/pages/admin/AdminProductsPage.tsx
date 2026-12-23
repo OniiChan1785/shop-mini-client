@@ -15,6 +15,8 @@ import {
 import type { ProductInput } from "../../services/productService";
 import { getErrorMessage } from "../../services/api";
 import { formatPrice } from "../../utils/format";
+import { useAuth } from "../../hooks/useAuth";
+import { can } from "../../utils/permissions";
 
 // Ô nhập luôn là chuỗi; đổi sang số khi gửi lên server
 type FormState = {
@@ -76,6 +78,8 @@ function StockBadge({ stock }: { stock: number }) {
 }
 
 export default function AdminProductsPage() {
+  const { user } = useAuth();
+  const canDelete = can(user?.role, "product.delete"); // xóa sách: chỉ Siêu Admin
   const [data, setData] = useState<ProductPage | null>(null);
   const [allBooks, setAllBooks] = useState<Product[]>([]);
   const [bookTotal, setBookTotal] = useState(0);
@@ -445,9 +449,11 @@ export default function AdminProductsPage() {
                         <button className="icon-action edit" onClick={() => handleEdit(p)} title="Sửa">
                           ✏️ Sửa
                         </button>
-                        <button className="icon-action del" onClick={() => handleDelete(p)} title="Xóa">
-                          🗑️ Xóa
-                        </button>
+                        {canDelete && (
+                          <button className="icon-action del" onClick={() => handleDelete(p)} title="Xóa">
+                            🗑️ Xóa
+                          </button>
+                        )}
                       </td>
                     </tr>
                   ))}

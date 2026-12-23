@@ -655,3 +655,83 @@
 .stat-card > div {
   min-width: 0;
 }
+
+/* ===== Siêu Admin: vai trò, tài khoản, sao lưu ===== */
+.role-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+td .role-badge { margin-left: 0; }
+.role-superadmin { background: #f1eafe; color: #6d28d9; }
+.role-admin { background: #e8f0fe; color: #1f5fd1; }
+.role-customer { background: #eef1f5; color: #4b5563; }
+
+.admin-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.admin-two-col > .admin-card { margin-bottom: 24px; }
+
+.staff-grid,
+.backup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.staff-grid .span-4 { grid-column: 1 / -1; }
+
+.perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.perm-table th,
+.perm-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #eef1f6;
+  text-align: center;
+}
+.perm-table th:first-child,
+.perm-table td:first-child { text-align: left; }
+.perm-table th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.perm-yes { color: var(--success); font-weight: 800; }
+.perm-no { color: var(--danger); font-weight: 800; }
+
+.me-tag { color: var(--muted); font-style: normal; font-weight: 500; }
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.switch-row input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+.backup-note { margin-top: 12px; font-size: 13px; color: var(--muted); min-height: 18px; }
+.backup-help {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f6f8fc;
+  font-size: 14px;
+  color: var(--text);
+}
+.backup-help p { margin-top: 4px; color: var(--muted); line-height: 1.55; }
+.backup-name { font-size: 13px; background: #f3f5f9; padding: 3px 8px; border-radius: 6px; }
+
+@media (max-width: 900px) {
+  .admin-two-col { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 520px) {
+  .staff-grid, .backup-grid { grid-template-columns: 1fr; }
+}

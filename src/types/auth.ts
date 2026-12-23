@@ -1,8 +1,12 @@
+// customer = khách hàng, admin = admin con (nhân viên), superadmin = Siêu Admin
+export type Role = "customer" | "admin" | "superadmin";
+
 export type User = {
   id: number;
   fullName: string;
   email: string;
-  role: "customer" | "admin";
+  role: Role;
+  isActive?: boolean;
 };
 
 export type AuthResponse = {

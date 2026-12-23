@@ -13,6 +13,8 @@ import MyOrdersPage from "./pages/order/MyOrdersPage";
 import AccountPage from "./pages/account/AccountPage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
+import AdminUsersPage from "./pages/admin/AdminUsersPage";
+import AdminBackupPage from "./pages/admin/AdminBackupPage";
 import AboutPage from "./pages/shop/AboutPage";
 import WishlistPage from "./pages/shop/WishlistPage";
 import NotFoundPage from "./pages/shop/NotFoundPage";
@@ -38,14 +40,24 @@ function App() {
         <Route path="my-orders" element={<MyOrdersPage />} /> {/* chưa đăng nhập: trang tự hiện lời nhắc */}
         <Route path="account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
 
-        {/* Chỉ admin */}
+        {/* Quản trị: admin con và Siêu Admin */}
         <Route
           path="admin/products"
-          element={<ProtectedRoute role="admin"><AdminProductsPage /></ProtectedRoute>}
+          element={<ProtectedRoute permission="product.update"><AdminProductsPage /></ProtectedRoute>}
         />
         <Route
           path="admin/orders"
-          element={<ProtectedRoute role="admin"><AdminOrdersPage /></ProtectedRoute>}
+          element={<ProtectedRoute permission="order.view"><AdminOrdersPage /></ProtectedRoute>}
+        />
+
+        {/* Chỉ Siêu Admin */}
+        <Route
+          path="admin/users"
+          element={<ProtectedRoute permission="user.manage"><AdminUsersPage /></ProtectedRoute>}
+        />
+        <Route
+          path="admin/backups"
+          element={<ProtectedRoute permission="backup.manage"><AdminBackupPage /></ProtectedRoute>}
         />
 
         <Route path="*" element={<NotFoundPage />} />

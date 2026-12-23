@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { changePassword } from "../../services/authService";
 import { getErrorMessage } from "../../services/api";
+import { ROLE_LABELS } from "../../utils/permissions";
 import PasswordInput from "../../components/common/PasswordInput";
 
 // Bài tập về nhà Lab 8: xem thông tin tài khoản và đổi mật khẩu
@@ -47,7 +48,7 @@ export default function AccountPage() {
           <span>Email</span> {user?.email}
         </p>
         <p>
-          <span>Vai trò</span> {user?.role === "admin" ? "Quản trị viên" : "Khách hàng"}
+          <span>Vai trò</span> {user ? ROLE_LABELS[user.role] : ""}
         </p>
       </div>
       <form className="form" onSubmit={handleSubmit}>

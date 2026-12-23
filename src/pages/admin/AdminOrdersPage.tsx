@@ -6,6 +6,8 @@ import type { AdminOrder } from "../../services/orderService";
 import { getErrorMessage } from "../../services/api";
 import { formatPrice } from "../../utils/format";
 import { STATUS_LABELS } from "../../utils/order";
+import { useAuth } from "../../hooks/useAuth";
+import { can } from "../../utils/permissions";
 
 // Trạng thái kế tiếp hợp lệ (pending → confirmed → shipping → done; chưa giao xong thì hủy được)
 const NEXT_STATUS: Record<string, string[]> = {
@@ -49,6 +51,8 @@ function OrderProgress({ status }: { status: string }) {
 
 // Bài tập về nhà Lab 8: trang quản trị đơn hàng
 export default function AdminOrdersPage() {
+  const { user } = useAuth();
+  const canCancel = can(user?.role, "order.cancel"); // hủy đơn: chỉ Siêu Admin
   const [orders, setOrders] = useState<AdminOrder[] | null>(null);
   const [status, setStatus] = useState("");
   const [keyword, setKeyword] = useState("");
@@ -232,8 +236,10 @@ export default function AdminOrdersPage() {
                         <OrderProgress status={o.status} />
                       </td>
                       <td className="row-actions">
-                        {NEXT_STATUS[o.status]?.length ? (
-                          NEXT_STATUS[o.status].map((next) => (
+                        {NEXT_STATUS[o.status]?.some((s) => canCancel || s !== "cancelled") ? (
+                          NEXT_STATUS[o.status]
+                            .filter((next) => canCancel || next !== "cancelled")
+                            .map((next) => (
                             <button
                               key={next}
                               type="button"
