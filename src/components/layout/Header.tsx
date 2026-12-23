@@ -1,60 +1,104 @@
-import { Link, NavLink, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router";
 import { useCart } from "../../hooks/useCart";
-import { useAuth } from "../../hooks/useAuth";
-import { useToast } from "../../hooks/useToast";
+import { useWishlist } from "../../hooks/useWishlist";
+import HeaderSearch from "./HeaderSearch";
+import CategoryMenu from "./CategoryMenu";
+import UserMenu from "./UserMenu";
 
 export default function Header() {
-  const { count } = useCart();
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const { show } = useToast();
+  const { count, openCart } = useCart();
+  const { count: wishCount } = useWishlist();
+  const [menuOpen, setMenuOpen] = useState(false); // menu trên điện thoại
+  const [scrolled, setScrolled] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    show("Đã đăng xuất. Hẹn gặp lại!", "info");
-    navigate("/");
-  };
+  // Cuộn xuống thì header đổ bóng
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="header">
-      <div className="container header-inner">
-        <Link to="/" className="logo" aria-label="BookMini – Trang chủ">
-          <span className="logo-icon" aria-hidden="true">📚</span>
-          <span>
-            Book<span className="logo-accent">Mini</span>
+    <>
+      {/* Dòng thông báo trên cùng */}
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <span>🚚 Miễn phí giao hàng cho đơn từ 200.000 VND</span>
+          <span className="topbar-right">
+            Hotline <strong>1900 0000</strong> · 8:00 – 21:00 mỗi ngày
           </span>
-        </Link>
-        <nav className="nav" aria-label="Điều hướng chính">
-          <NavLink to="/" end>
-            Trang chủ
-          </NavLink>
-          <NavLink to="/about">Giới thiệu</NavLink>
-          {/* Lab 8: link theo vai trò */}
-          {user && <NavLink to="/my-orders">Đơn của tôi</NavLink>}
-          {user?.role === "admin" && <NavLink to="/admin/products">Quản trị</NavLink>}
-        </nav>
-        <div className="header-actions">
-          {user ? (
-            <div className="user-box">
-              <Link to="/account" className="hello" title="Tài khoản của tôi">
-                👤 {user.fullName}
-              </Link>
-              <button className="logout-btn" onClick={handleLogout}>
-                Đăng xuất
-              </button>
-            </div>
-          ) : (
-            <Link to="/login" className="login-link">
-              Đăng nhập
-            </Link>
-          )}
-          <Link to="/cart" className="cart-link">
-            <span aria-hidden="true">🛒</span>
-            <span className="cart-text">Giỏ hàng</span>
-            <span className="cart-count">{count}</span>
-          </Link>
         </div>
       </div>
-    </header>
+
+      <header className={scrolled ? "site-header scrolled" : "site-header"}>
+        {/* Hàng 1: logo, ô tìm kiếm, các nút */}
+        <div className="container hd-main">
+          <button
+            type="button"
+            className="hd-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Mở menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
+
+          <Link to="/" className="logo" aria-label="BookMini – Trang chủ">
+            <span className="logo-icon" aria-hidden="true">📚</span>
+            <span>
+              Book<span className="logo-accent">Mini</span>
+            </span>
+          </Link>
+
+          <HeaderSearch />
+
+          <div className="hd-actions">
+            <Link to="/wishlist" className="hd-action" aria-label="Sách yêu thích">
+              <span className="hd-action-icon">
+                ❤️
+                {wishCount > 0 && <span className="hd-badge">{wishCount}</span>}
+              </span>
+              <span className="hd-action-text">
+                <small>Yêu thích</small>
+                <strong>{wishCount} cuốn</strong>
+              </span>
+            </Link>
+            <UserMenu />
+            <button type="button" className="hd-action hd-cart" onClick={openCart} aria-label="Giỏ hàng">
+              <span className="hd-action-icon">
+                🛒
+                {count > 0 && <span className="hd-badge">{count > 99 ? "99+" : count}</span>}
+              </span>
+              <span className="hd-action-text">
+                <small>Giỏ hàng</small>
+                <strong>{count} cuốn</strong>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Hàng 2: menu điều hướng */}
+        <nav
+          className={menuOpen ? "hd-nav open" : "hd-nav"}
+          aria-label="Điều hướng chính"
+          // Bấm vào một link trong menu (điện thoại) thì đóng menu lại
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest("a")) setMenuOpen(false);
+          }}
+        >
+          <div className="container hd-nav-inner">
+            <CategoryMenu />
+            <NavLink to="/" end>
+              Trang chủ
+            </NavLink>
+            <Link to="/#tac-gia">Tác giả nổi bật</Link>
+            <NavLink to="/wishlist">Yêu thích</NavLink>
+            <NavLink to="/my-orders">Tra cứu đơn hàng</NavLink>
+            <NavLink to="/about">Giới thiệu</NavLink>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }

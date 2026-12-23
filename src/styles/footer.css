@@ -10,7 +10,7 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 32px;
   padding-top: 40px;
   padding-bottom: 32px;
@@ -78,13 +78,6 @@
 
 /* ---------- Điện thoại ---------- */
 @media (max-width: 600px) {
-  .nav {
-    display: none;
-  }
-
-  .cart-text {
-    display: none;
-  }
 
   .banner {
     flex-direction: column-reverse;

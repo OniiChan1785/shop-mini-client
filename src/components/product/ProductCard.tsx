@@ -3,6 +3,7 @@ import type { Product } from "../../data/products";
 import { formatPrice } from "../../utils/format";
 import { useCart } from "../../hooks/useCart";
 import { useToast } from "../../hooks/useToast";
+import { useWishlist } from "../../hooks/useWishlist";
 
 type Props = {
   product: Product;
@@ -11,6 +12,8 @@ type Props = {
 export default function ProductCard({ product }: Props) {
   const { add } = useCart();
   const { show } = useToast();
+  const wishlist = useWishlist();
+  const liked = wishlist.has(product.id);
   const outOfStock = product.stock === 0;
   const lowStock = product.stock > 0 && product.stock <= 5;
   const discount = product.oldPrice
@@ -20,6 +23,12 @@ export default function ProductCard({ product }: Props) {
   const handleAdd = () => {
     add(product);
     show(`Đã thêm "${product.name}" vào giỏ`);
+  };
+
+  // Bấm ♡: thêm hoặc bỏ khỏi danh sách yêu thích
+  const handleLike = () => {
+    const added = wishlist.toggle(product);
+    show(added ? `Đã thêm "${product.name}" vào yêu thích` : "Đã bỏ khỏi yêu thích", "info");
   };
 
   return (
@@ -35,6 +44,15 @@ export default function ProductCard({ product }: Props) {
           </span>
           <span className="quick-view">Xem chi tiết</span>
         </Link>
+        <button
+          type="button"
+          className={liked ? "wish-btn liked" : "wish-btn"}
+          onClick={handleLike}
+          aria-label={liked ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
+          title={liked ? "Bỏ yêu thích" : "Thêm vào yêu thích"}
+        >
+          {liked ? "♥" : "♡"}
+        </button>
         <div className="badges">
           {outOfStock && <span className="badge badge-out">Hết hàng</span>}
           {!outOfStock && discount > 0 && <span className="badge badge-sale">-{discount}%</span>}

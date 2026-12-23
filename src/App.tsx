@@ -14,6 +14,7 @@ import AccountPage from "./pages/account/AccountPage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
 import AboutPage from "./pages/shop/AboutPage";
+import WishlistPage from "./pages/shop/WishlistPage";
 import NotFoundPage from "./pages/shop/NotFoundPage";
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <Route path="category/:name" element={<CategoryPage />} /> {/* bài tập về nhà Lab 4 */}
         <Route path="cart" element={<CartPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="wishlist" element={<WishlistPage />} />
 
         {/* Lab 8: tài khoản */}
         <Route path="login" element={<LoginPage />} />

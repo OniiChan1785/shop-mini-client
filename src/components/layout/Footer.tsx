@@ -20,13 +20,21 @@ export default function Footer() {
         <div>
           <h4>Khám phá</h4>
           <Link to="/">Trang chủ</Link>
-          <Link to="/cart">Giỏ hàng</Link>
+          <Link to="/#tac-gia">Tác giả nổi bật</Link>
+          <Link to="/wishlist">Sách yêu thích</Link>
           <Link to="/about">Giới thiệu</Link>
+        </div>
+        <div>
+          <h4>Hỗ trợ</h4>
+          <Link to="/cart">Giỏ hàng</Link>
+          <Link to="/my-orders">Tra cứu đơn hàng</Link>
+          <Link to="/account">Tài khoản</Link>
         </div>
         <div>
           <h4>Liên hệ</h4>
           <p>Hotline: 1900 0000</p>
           <p>Email: hotro@bookmini.vn</p>
+          <p>Mở cửa: 8:00 – 21:00</p>
         </div>
       </div>
       <div className="container footer-bottom">

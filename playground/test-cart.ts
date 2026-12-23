@@ -15,7 +15,7 @@ cart = addToCart(cart, products[0]);      // Đắc Nhân Tâm x1
 cart = addToCart(cart, products[0], 2);   // Đắc Nhân Tâm x3
 cart = addToCart(cart, products[3]);      // Clean Code x1
 console.log("Số sản phẩm:", countItems(cart));   // 4
-console.log("Tổng tiền:", formatPrice(calcTotal(cart))); // 86.000 x 3 + 395.000 = 653.000 đ
+console.log("Tổng tiền:", formatPrice(calcTotal(cart))); // 86.000 x 3 + 395.000 = 653.000 VND
 
 cart = updateQuantity(cart, products[0].id, 1);
 cart = removeFromCart(cart, products[3].id);

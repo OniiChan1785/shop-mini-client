@@ -12,6 +12,10 @@ export type CartContextValue = {
   changeQuantity: (productId: number, quantity: number) => void;
   remove: (productId: number) => void;
   clear: () => void;
+  // Giỏ hàng nhỏ trượt ra khi bấm icon giỏ trên header
+  isOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
 };
 
 export const CartContext = createContext<CartContextValue | null>(null);
@@ -29,6 +33,7 @@ function loadCart(): CartItem[] {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(loadCart);
+  const [isOpen, setIsOpen] = useState(false); // giỏ hàng nhỏ trượt từ bên phải
 
   // Mỗi khi giỏ hàng đổi, lưu vào localStorage để F5 không bị mất
   useEffect(() => {
@@ -43,6 +48,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
     changeQuantity: (id, quantity) => setItems((prev) => updateQuantity(prev, id, quantity)),
     remove: (id) => setItems((prev) => removeFromCart(prev, id)),
     clear: () => setItems([]),
+    isOpen,
+    openCart: () => setIsOpen(true),
+    closeCart: () => setIsOpen(false),
   };
 
   // React 19: dùng thẳng <CartContext> làm Provider

@@ -34,12 +34,6 @@ main > * {
   }
 }
 
-/* Menu đang mở có nền mờ + gạch chân màu nhấn */
-.nav a.active {
-  background: rgba(92, 200, 240, 0.12);
-  box-shadow: inset 0 -2px 0 var(--accent);
-}
-
 /* Tiêu đề mục có vạch màu bên trái */
 .section-title {
   position: relative;
@@ -101,14 +95,6 @@ main > * {
   box-shadow: 0 6px 16px rgba(31, 95, 209, 0.35);
 }
 
-/* Số lượng giỏ hàng "nảy" khi rê chuột vào giỏ */
-.cart-link:hover .cart-count {
-  transform: scale(1.12);
-}
-
-.cart-count {
-  transition: transform 0.2s;
-}
 
 /* Thông báo (giỏ trống, 404, giới thiệu...) nằm trong thẻ trắng */
 .status {

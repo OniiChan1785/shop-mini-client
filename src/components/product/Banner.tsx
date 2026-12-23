@@ -6,7 +6,7 @@ const featuredCovers = [
 ];
 
 const perks = [
-  { icon: "🚚", text: "Freeship đơn từ 200.000 đ" },
+  { icon: "🚚", text: "Freeship đơn từ 200.000 VND" },
   { icon: "🏷️", text: "Giảm đến 20%" },
   { icon: "📦", text: "Đóng gói cẩn thận" },
 ];

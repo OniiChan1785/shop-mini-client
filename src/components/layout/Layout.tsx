@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
+import CartDrawer from "./CartDrawer";
 import ScrollToTop from "../common/ScrollToTop";
 import BackToTop from "../common/BackToTop";
 
@@ -13,6 +14,7 @@ export default function Layout() {
         <Outlet /> {/* Nội dung của từng trang được đặt vào đây */}
       </main>
       <Footer />
+      <CartDrawer />
       <BackToTop />
     </>
   );
