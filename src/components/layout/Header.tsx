@@ -12,9 +12,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false); // menu trên điện thoại
   const [scrolled, setScrolled] = useState(false);
 
-  // Cuộn xuống thì header đổ bóng
+  // Cuộn xuống thì header đổ bóng (trên điện thoại còn ẩn bớt ô tìm kiếm).
+  // Hai ngưỡng khác nhau để header không nhấp nháy khi đứng gần ngưỡng.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled((prev) => (prev ? window.scrollY > 40 : window.scrollY > 120));
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

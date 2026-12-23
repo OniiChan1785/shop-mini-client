@@ -35,7 +35,7 @@ function App() {
         {/* Cần đăng nhập */}
         <Route path="checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
         <Route path="orders/:id" element={<ProtectedRoute><OrderSuccessPage /></ProtectedRoute>} />
-        <Route path="my-orders" element={<ProtectedRoute><MyOrdersPage /></ProtectedRoute>} />
+        <Route path="my-orders" element={<MyOrdersPage />} /> {/* chưa đăng nhập: trang tự hiện lời nhắc */}
         <Route path="account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
 
         {/* Chỉ admin */}

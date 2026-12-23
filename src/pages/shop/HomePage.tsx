@@ -23,13 +23,6 @@ export default function HomePage() {
   const sort: ProductSort = SORTS.includes(sortParam) ? sortParam : "newest";
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
 
-  const [keywordInput, setKeywordInput] = useState(keyword); // chữ đang gõ trong ô tìm kiếm
-  const [prevKeyword, setPrevKeyword] = useState(keyword);
-  // Từ khóa trên URL đổi từ nơi khác (ví dụ bấm vào một tác giả): cập nhật lại ô tìm kiếm
-  if (keyword !== prevKeyword) {
-    setPrevKeyword(keyword);
-    if (keywordInput.trim() !== keyword) setKeywordInput(keyword);
-  }
   const [data, setData] = useState<ProductPage | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,15 +50,6 @@ export default function HomePage() {
       .then(setCategories)
       .catch(() => setCategories([]));
   }, []);
-
-  // Debounce: chờ 400 ms sau lần gõ cuối mới đưa từ khóa lên URL (và gọi API)
-  useEffect(() => {
-    if (keywordInput.trim() === keyword) return;
-    const timer = setTimeout(() => updateParams({ keyword: keywordInput.trim() }), 400);
-    // Hàm dọn dẹp: người dùng gõ tiếp thì hủy hẹn giờ cũ
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [keywordInput]);
 
   // Sách: tải lại mỗi khi điều kiện trên URL thay đổi
   useEffect(() => {
@@ -102,32 +86,30 @@ export default function HomePage() {
       <Banner />
       <CategoryList categories={categories} />
       <FeaturedAuthors />
-      <SearchBar
-        keyword={keywordInput}
-        categoryId={categoryId}
-        sort={sort}
-        categories={categories}
-        onKeywordChange={setKeywordInput}
-        onCategoryChange={(v) => updateParams({ categoryId: v })}
-        onSortChange={(v) => updateParams({ sort: v === "newest" ? "" : v })}
-      />
-      {error && <p className="container status error">{error}</p>}
-      {loading && !data && !error && <ProductSkeleton />}
-      {data && !error && (
-        <div className={loading ? "loading-fade" : ""}>
-          <ProductList
-            id="sach-noi-bat"
-            title={listTitle}
-            items={data.items}
-            total={data.total}
-          />
-          <Pagination
-            page={data.page}
-            totalPages={data.totalPages}
-            onChange={(p) => updateParams({ page: p > 1 ? String(p) : "" }, false)}
-          />
-        </div>
-      )}
+      {/* Neo #sach-noi-bat đặt ở đây để khi cuộn tới thì thấy luôn thanh lọc */}
+      <section id="sach-noi-bat" className="shop-area">
+        <SearchBar
+          keyword={keyword}
+          categoryId={categoryId}
+          sort={sort}
+          categories={categories}
+          onClearKeyword={() => updateParams({ keyword: "" })}
+          onCategoryChange={(v) => updateParams({ categoryId: v })}
+          onSortChange={(v) => updateParams({ sort: v === "newest" ? "" : v })}
+        />
+        {error && <p className="container status error">{error}</p>}
+        {loading && !data && !error && <ProductSkeleton />}
+        {data && !error && (
+          <div className={loading ? "loading-fade" : ""}>
+            <ProductList title={listTitle} items={data.items} total={data.total} />
+            <Pagination
+              page={data.page}
+              totalPages={data.totalPages}
+              onChange={(p) => updateParams({ page: p > 1 ? String(p) : "" }, false)}
+            />
+          </div>
+        )}
+      </section>
     </>
   );
 }

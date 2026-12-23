@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { useCart } from "../../hooks/useCart";
 import { formatPrice } from "../../utils/format";
@@ -6,22 +6,60 @@ import { formatPrice } from "../../utils/format";
 // Giỏ hàng nhỏ trượt ra từ bên phải khi bấm icon giỏ trên header
 export default function CartDrawer() {
   const { items, total, count, isOpen, closeCart, changeQuantity, remove } = useCart();
-  // Bấm Esc để đóng
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Khi mở: đưa focus vào giỏ, Esc để đóng, Tab chỉ chạy vòng trong giỏ.
+  // Khi đóng: trả focus về nút đã bấm mở giỏ.
   useEffect(() => {
     if (!isOpen) return;
+    const panel = panelRef.current;
+    const opener = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        panel?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+    focusables()[0]?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeCart();
+      if (e.key === "Escape") {
+        closeCart();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
   }, [isOpen, closeCart]);
 
   return (
     <>
       <div className={isOpen ? "drawer-backdrop show" : "drawer-backdrop"} onClick={closeCart} />
-      <aside className={isOpen ? "cart-drawer open" : "cart-drawer"} aria-hidden={!isOpen}>
+      <div
+        ref={panelRef}
+        className={isOpen ? "cart-drawer open" : "cart-drawer"}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-drawer-title"
+        inert={!isOpen}
+      >
         <div className="drawer-head">
-          <h3>
+          <h3 id="cart-drawer-title">
             Giỏ hàng <small>({count} cuốn)</small>
           </h3>
           <button type="button" className="drawer-close" onClick={closeCart} aria-label="Đóng giỏ hàng">
@@ -90,7 +128,7 @@ export default function CartDrawer() {
             </div>
           </>
         )}
-      </aside>
+      </div>
     </>
   );
 }

@@ -6,8 +6,9 @@ import EmptyState from "../../components/common/EmptyState";
 import { getErrorMessage } from "../../services/api";
 import { formatPrice } from "../../utils/format";
 import { STATUS_LABELS } from "../../utils/order";
+import { useAuth } from "../../hooks/useAuth";
 
-export default function MyOrdersPage() {
+function MyOrdersList() {
   const [orders, setOrders] = useState<OrderSummary[] | null>(null);
   const [error, setError] = useState("");
 
@@ -63,4 +64,36 @@ export default function MyOrdersPage() {
       )}
     </div>
   );
+}
+
+// Khách chưa đăng nhập: giải thích vì sao cần đăng nhập thay vì chuyển thẳng sang trang đăng nhập
+function GuestOrders() {
+  return (
+    <div className="container">
+      <div className="guest-orders">
+        <span className="guest-orders-icon" aria-hidden="true">📦</span>
+        <h2>Tra cứu đơn hàng</h2>
+        <p>
+          Đơn hàng được lưu theo tài khoản. Bạn đăng nhập để xem lịch sử đơn đã đặt, trạng thái giao
+          hàng và chi tiết từng đơn.
+        </p>
+        <div className="guest-orders-actions">
+          <Link to="/login" state={{ from: "/my-orders" }} className="btn">
+            Đăng nhập
+          </Link>
+          <Link to="/register" className="btn btn-outline">
+            Tạo tài khoản
+          </Link>
+        </div>
+        <small>Cần hỗ trợ gấp? Gọi hotline 1900 0000 (8:00 – 21:00).</small>
+      </div>
+    </div>
+  );
+}
+
+export default function MyOrdersPage() {
+  const { user, loading } = useAuth();
+  if (loading) return <p className="container status">Đang kiểm tra đăng nhập...</p>;
+  if (!user) return <GuestOrders />;
+  return <MyOrdersList />;
 }

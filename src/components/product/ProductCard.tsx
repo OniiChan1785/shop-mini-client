@@ -5,6 +5,17 @@ import { useCart } from "../../hooks/useCart";
 import { useToast } from "../../hooks/useToast";
 import { useWishlist } from "../../hooks/useWishlist";
 
+// Icon giỏ hàng một màu, lấy theo màu chữ của nút (currentColor)
+function CartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2.5 3h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 7H6" />
+    </svg>
+  );
+}
+
 type Props = {
   product: Product;
 };
@@ -81,7 +92,14 @@ export default function ProductCard({ product }: Props) {
               : "Còn hàng"}
         </p>
         <button className="btn btn-cart" disabled={outOfStock} onClick={handleAdd}>
-          {outOfStock ? "Hết hàng" : "🛒 Thêm vào giỏ"}
+          {outOfStock ? (
+            "Hết hàng"
+          ) : (
+            <>
+              <CartIcon />
+              Thêm vào giỏ
+            </>
+          )}
         </button>
       </div>
     </article>

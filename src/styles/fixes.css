@@ -1,0 +1,300 @@
+/* Sửa theo góp ý giao diện: bố cục, responsive, tinh chỉnh nhỏ */
+
+/* ---------- 1. Cuộn tới #sach-noi-bat / #tac-gia không bị header che ---------- */
+#sach-noi-bat,
+#tac-gia {
+  scroll-margin-top: 140px;
+}
+
+/* ---------- 2. Header trên điện thoại gọn hơn ---------- */
+@media (max-width: 720px) {
+  #sach-noi-bat,
+  #tac-gia {
+    scroll-margin-top: 84px;
+  }
+
+  /* Logo và các nút luôn nằm chung một hàng */
+  .hd-main {
+    flex-wrap: wrap;
+  }
+
+  .hd-actions {
+    margin-left: auto;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+
+  /* Khi đã cuộn xuống: ẩn hàng ô tìm kiếm, chỉ giữ hàng trên cùng dính ở đầu trang
+     (đang gõ trong ô tìm kiếm thì vẫn giữ lại) */
+  .site-header.scrolled .hd-search:not(:focus-within) {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  .logo-icon {
+    display: none;
+  }
+}
+
+/* ---------- 3. Danh mục: 2×2 cho tới màn hình lớn rồi mới 4 cột ---------- */
+.category-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1000px) {
+  .category-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 4. Nút lên đầu trang: góc dưới bên phải, thông báo nằm phía trên nút ---------- */
+.back-to-top {
+  left: auto;
+  right: calc(20px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+.toast-stack {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 600px) {
+  .back-to-top {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    opacity: 0.9;
+  }
+
+  .toast-stack {
+    right: 12px;
+    left: 12px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- 5. Thanh lọc (thay cho ô tìm kiếm thứ hai) ---------- */
+.filter-bar {
+  justify-content: space-between;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-hint {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid #cfdcf5;
+  border-radius: 999px;
+  background: #eef3fd;
+  color: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  border-color: var(--primary);
+}
+
+.filter-chip span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .filter-controls,
+  .filter-controls select {
+    flex: 1 1 140px;
+  }
+}
+
+/* ---------- 6. Giá trên thẻ sách: giá gốc luôn ở dòng thứ hai, mọi thẻ chừa sẵn chỗ
+   nên chiều cao các thẻ bằng nhau và giá không bị cắt ---------- */
+.product-price-row {
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 0;
+  min-height: 46px;
+}
+
+.product-price,
+.product-old-price {
+  white-space: nowrap;
+}
+
+.product-old-price {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Icon giỏ hàng SVG trên nút */
+.btn-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-cart svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ---------- 7. Hiệu ứng chuyển trang nhanh hơn ---------- */
+main > * {
+  animation-duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > * {
+    animation: none;
+  }
+
+  .cart-drawer,
+  .drawer-backdrop {
+    transition: none;
+  }
+}
+
+/* ---------- 8. Trang Giới thiệu ---------- */
+.about-page {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.about-hero {
+  padding: 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1f5fd1, #4f8cf0);
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.about-hero h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.about-hero p {
+  margin: 0;
+  max-width: 640px;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.about-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.about-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.about-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.about-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #eef3fd;
+  font-size: 20px;
+}
+
+/* ---------- 9. Tra cứu đơn hàng khi chưa đăng nhập ---------- */
+.guest-orders {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 32px;
+  text-align: center;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.guest-orders-icon {
+  font-size: 44px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.guest-orders h2 {
+  margin: 0 0 8px;
+}
+
+.guest-orders p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.guest-orders-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guest-orders small {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.about-note {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
